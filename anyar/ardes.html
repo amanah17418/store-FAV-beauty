@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store FAV Beauty</title>
+    <link rel="icon" type="image/png" href="logo_toko.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/quagga@0.12.1/dist/quagga.min.js"></script> 
+</head>
+<body>
+
+    <div id="login-page" class="page">
+        <div class="login-container">
+            <h2>FAV Beauty Store Login</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" id="login-btn">Masuk</button>
+                <p id="login-message" class="error-message"></p>
+            </form>
+            <p class="note">Gunakan **Username: adminfav** dan **Password: 123**</p>
+        </div>
+    </div>
+
+    <div id="pos-page" class="page hidden">
+        <header>
+            <h1>💎 FAV Beauty Store</h1>
+            <button id="logout-btn" class="logout-btn">Keluar</button>
+        </header>
+
+        <div class="container">
+            
+            <div class="product-selection">
+                <h2>Kategori Produk</h2>
+                <div class="categories">
+                    <button class="category-btn active" data-category="all">Semua Produk</button>
+                    <button class="category-btn" data-category="Body Care">💄 Body Care</button>
+                    <button class="category-btn" data-category="Cleansing Face">💧 Cleansing Face</button>
+                    <button class="category-btn" data-category="Moisturizer">💅 Moisturizer</button>
+                    <button class="category-btn" data-category="Lips">💅 Lips</button>
+                </div>
+                <div class="product-list" id="product-list">
+                    </div>
+            </div>
+
+            <div class="checkout-cart">
+                <h2>🛒 Keranjang Belanja</h2>
+                <div class="scanner-section">
+                    <button id="scan-barcode-btn">📷 Scan Barcode Produk</button>
+                    <input type="text" id="barcode-input" placeholder="Atau masukkan Barcode/Nama Produk manual">
+                </div>
+
+                <table id="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Produk</th>
+                            <th>Qty</th>
+                            <th>Harga</th>
+                            <th>Subtotal</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-body">
+                        </tbody>
+                </table>
+                
+                <div class="summary">
+                    <p>Total Item: <span id="total-items">0</span></p>
+                    
+                    <div class="form-group discount-area">
+                        <label for="discount-input">Diskon (%):</label>
+                        <input type="number" id="discount-input" value="0" min="0" max="100">
+                    </div>
+                    <h3 class="subtotal-display">Subtotal: <span id="sub-total-before-discount">Rp 0</span></h3>
+                    <h3>Total Bayar: <span id="grand-total">Rp 0</span></h3>
+                    
+                    <div class="payment-area">
+                        <div class="form-group">
+                            <label for="consumer-cash">Uang Konsumen (Rp):</label>
+                            <input type="number" id="consumer-cash" value="0" min="0">
+                        </div>
+                        <p class="kembalian-text">Kembalian: <span id="change-amount">Rp 0</span></p>
+                    </div>
+                    <button id="process-payment-btn" disabled>Proses Pembayaran</button>
+                </div>
+            </div>
+            
+            <div class="management-area">
+                
+                <div id="receipt-display" class="receipt">
+                    <p class="center-text">*** Transaksi Belum Ada ***</p>
+                </div>
+                
+                <button id="print-receipt-btn" class="print-btn" disabled>Cetak Struk</button>
+            </div>
+
+        </div>
+    </div>
+    
+    <div id="scanner-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Aktifkan Kamera untuk Scan Barcode</h2>
+            <div id="interactive" class="viewport">
+                </div>
+            <p id="scanner-result-text" class="center-text"></p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
